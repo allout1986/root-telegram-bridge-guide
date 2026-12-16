@@ -66,13 +66,24 @@ First, make a **link secret**: any random string of at least 32 characters. A pa
 
 ### Option A: Deploy button (needs a GitHub or GitLab account)
 
+The button deploys from a Git repository **in your own account**. It creates that repository for you (a copy of just the Worker), connects it to Cloudflare, and redeploys whenever the repository changes. You need a free [GitHub](https://github.com/signup) or GitLab account; if you'd rather not have one, use Option B.
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/allout1986/root-telegram-bridge-guide/tree/main/media-worker)
 
-1. Click the button and sign in to Cloudflare and GitHub (or GitLab). Cloudflare copies this Worker into your account.
-2. When asked, enter:
+1. Click the button and sign in to Cloudflare.
+2. Connect your GitHub (or GitLab) account when asked, and pick a name for the new repository. Private is fine.
+3. When asked, enter:
    - `TELEGRAM_BOT_TOKEN`: the **same** token you entered in the bot's settings.
    - `LINK_SECRET`: your link secret.
-3. Deploy. Cloudflare shows the Worker's address, like `https://root-bridge-media.<your-name>.workers.dev`.
+4. Deploy. Cloudflare shows the Worker's address, like `https://root-bridge-media.<your-name>.workers.dev`.
+
+**Connecting a repository yourself** (Workers & Pages → Create → Import a repository) also works, but the Worker lives in a subfolder. In the build settings set:
+- **Root directory / Path:** `media-worker` (leave it at `/` and the build runs on the wrong folder and fails)
+- **Build command:** leave empty
+- **Deploy command:** `npx wrangler deploy`
+- **Worker name:** `root-bridge-media`, matching `name` in `wrangler.toml` (or edit that file to match)
+
+Then add the two secrets under the Worker's **Settings → Variables and Secrets**, as in Option B step 3.
 
 ### Option B: Cloudflare dashboard (no GitHub needed)
 
