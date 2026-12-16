@@ -1,0 +1,10 @@
+name = "root-bridge-media"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Secrets (never put them in this file):
+#   TELEGRAM_BOT_TOKEN  the same token your community's bridge bot uses
+#   LINK_SECRET         a random string of 32+ characters, also entered in the bot's settings
+# The Deploy to Cloudflare button asks for both. To set them by hand:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put LINK_SECRET

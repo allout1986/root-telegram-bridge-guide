@@ -1,0 +1,22 @@
+{
+  "name": "root-bridge-media",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serves Telegram photos and files to Root for the Root ↔ Telegram Bridge bot",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "TELEGRAM_BOT_TOKEN": {
+        "description": "The **same** Telegram bot token you entered in the bridge bot's settings in Root (from @BotFather). Telegram files can only be fetched by the bot that received them."
+      },
+      "LINK_SECRET": {
+        "description": "Any random string of **at least 32 characters**, for example from a password generator. Enter the same value as **Media link secret** in the bridge bot's settings in Root."
+      }
+    }
+  }
+}
