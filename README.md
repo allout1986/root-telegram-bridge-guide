@@ -51,12 +51,14 @@ Add your Telegram bot to the group or channel.
 
 Linking works the same way everywhere: ask for a code in one chat, post it in the other.
 
-1. In one chat, ask for a code: `!bridge link` in Root or Discord, `/link` in Telegram. The bot replies with a code that works once, for 10 minutes.
-2. In the other chat, post the code: `!bridge link ABC123` in Root or Discord, `/link ABC123` in Telegram.
+1. In one chat, ask for a code: `!bridge link` in Root or Discord, `/link` in Telegram. The bot replies with a ready-made command for each other platform you use, each with its own code.
+2. In the other chat, post the command given for its platform, such as `!bridge link ABC123` in Root or Discord, or `/link@your_bot ABC123` in Telegram.
+
+Each code links one chat and works once, for 10 minutes.
 
 Done. Messages now sync between the two.
 
-**To have the same conversation in all three places**, link twice from the same chat. For example: in the Root channel type `!bridge link` and post the code in Telegram, then type `!bridge link` again and post the new code in Discord.
+**To have the same conversation in all three places**, use both codes. For example: type `!bridge link` in the Root channel, then post the Telegram command in Telegram and the Discord command in Discord.
 
 - In a Telegram forum, post the command **inside the topic** you want to link.
 - In Discord, post it **inside a thread or forum post** to link just that thread.
@@ -70,7 +72,7 @@ In Root (bridge admins, except `status` and `help`):
 
 | Command | What it does |
 |---|---|
-| `!bridge link` | Get a code to post in the other chat |
+| `!bridge link` | Get a code for each other platform you use |
 | `!bridge link CODE` | Link this channel using a code from the other chat |
 | `!bridge unlink` | Stop syncing this channel |
 | `!bridge status` | Show what this channel is linked to |
@@ -81,7 +83,7 @@ In Telegram (chat admins):
 
 | Command | What it does |
 |---|---|
-| `/link` | Get a code to post in the other chat |
+| `/link` | Get a code for each other platform you use |
 | `/link CODE` | Link this chat or topic using a code from the other chat |
 | `/unlink` | Stop syncing this chat or topic |
 | `/bridge` | Show what this chat or topic is linked to |
@@ -90,7 +92,7 @@ In Discord (server owner, or members with Administrator, Manage Server or Manage
 
 | Command | What it does |
 |---|---|
-| `!bridge link` | Get a code to post in the other chat |
+| `!bridge link` | Get a code for each other platform you use |
 | `!bridge link CODE` | Link this channel or thread using a code from the other chat |
 | `!bridge unlink` | Stop syncing this channel or thread |
 | `!bridge status` | Show what this channel or thread is linked to |
