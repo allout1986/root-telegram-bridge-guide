@@ -1,6 +1,6 @@
-# Root ↔ Telegram Bridge: setup guide
+# BridgerBot: setup guide
 
-The **Root ↔ Telegram Bridge** bot connects Root channels with Telegram groups, channels and forum topics, and with Discord channels and threads. Messages, replies, edits, reactions, photos and files sync between every chat you link. One conversation can live in Root, Telegram and Discord at the same time, or in any two of them.
+**BridgerBot** connects Root channels with Telegram groups, channels and forum topics, and with Discord channels and threads. Messages, replies, edits, reactions, photos and files sync between every chat you link. One conversation can live in Root, Telegram and Discord at the same time, or in any two of them.
 
 This guide is for community admins. Setup takes about 10 minutes per platform. Telegram and Discord are each optional: set up the one you use, or both. Photos and files from Telegram need one optional extra step to show in Root ([Media links](#optional-media-links-from-telegram)).
 
@@ -32,7 +32,7 @@ The bot must be able to see each channel you link. For a private channel or priv
 
 ## 3. Install the bot in Root
 
-1. Install **Root ↔ Telegram Bridge** from the Root App Store.
+1. Install **BridgerBot** from the Root App Store.
 2. Open the bot's settings in your community:
    - **Bridge admins:** the roles or members allowed to link and unlink channels.
    - **Telegram bot token:** paste the token from step 1, if you use Telegram.

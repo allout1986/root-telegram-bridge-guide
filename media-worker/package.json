@@ -2,7 +2,7 @@
   "name": "root-bridge-media",
   "version": "1.0.0",
   "private": true,
-  "description": "Serves Telegram photos and files to Root for the Root ↔ Telegram Bridge bot",
+  "description": "Serves Telegram photos and files to Root for BridgerBot, the Root bridge bot",
   "scripts": {
     "deploy": "wrangler deploy"
   },
