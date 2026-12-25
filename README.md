@@ -1,10 +1,14 @@
 # Root ↔ Telegram Bridge: setup guide
 
-The **Root ↔ Telegram Bridge** bot connects Root channels with Telegram groups, channels and forum topics. Messages, replies, edits, reactions, photos and files sync both ways.
+The **Root ↔ Telegram Bridge** bot connects Root channels with Telegram groups, channels and forum topics, and with Discord channels and threads. Messages, replies, edits, reactions, photos and files sync between every chat you link. One conversation can live in Root, Telegram and Discord at the same time, or in any two of them.
 
-This guide is for community admins. Setup takes about 10 minutes. Photos and files from Telegram need one optional extra step ([Media links](#optional-media-links-from-telegram)).
+This guide is for community admins. Setup takes about 10 minutes per platform. Telegram and Discord are each optional: set up the one you use, or both. Photos and files from Telegram need one optional extra step to show in Root ([Media links](#optional-media-links-from-telegram)).
+
+Discord support is new in version 0.4.0. If something doesn't work as described here, see [Help](#help).
 
 ## 1. Create a Telegram bot for your community
+
+Skip this step if you only bridge Discord.
 
 Each community needs **its own** Telegram bot. Telegram lets only one bridge use a bot at a time.
 
@@ -12,27 +16,53 @@ Each community needs **its own** Telegram bot. Telegram lets only one bridge use
 2. BotFather replies with a **token** like `123456789:AAH…`. Keep it private: anyone with it can control the bot.
 3. Send `/setprivacy` to BotFather, choose your bot, then **Disable**. Otherwise the bot can't see ordinary group messages.
 
-## 2. Install the bot in Root
+## 2. Create a Discord bot for your community
+
+Skip this step if you only bridge Telegram.
+
+Each community needs **its own** Discord bot.
+
+1. In the [Discord Developer Portal](https://discord.com/developers/applications), choose **New Application** and give it a name.
+2. Open **Bot**. Under **Privileged Gateway Intents**, turn on **Message Content Intent** and save. Without it Discord refuses the bot's connection.
+3. Still under **Bot**, choose **Reset Token** and copy the **token**. Keep it private: anyone with it can control the bot.
+4. Open **Installation** (or **OAuth2 → URL Generator**), tick the `bot` scope and these permissions: **View Channels**, **Send Messages**, **Send Messages in Threads**, **Embed Links**, **Attach Files**, **Add Reactions**, **Read Message History**.
+5. Open the link Discord gives you and add the bot to your server.
+
+The bot must be able to see each channel you link. For a private channel or private thread, add the bot (or a role it has) to it.
+
+## 3. Install the bot in Root
 
 1. Install **Root ↔ Telegram Bridge** from the Root App Store.
 2. Open the bot's settings in your community:
    - **Bridge admins:** the roles or members allowed to link and unlink channels.
-   - **Telegram bot token:** paste the token from step 1.
+   - **Telegram bot token:** paste the token from step 1, if you use Telegram.
+   - **Discord bot token:** paste the token from step 2, if you use Discord.
+3. In the bot's **Channel assignment**, tick each Root channel you want to bridge. The bot can't see a channel it isn't assigned to.
 
 Anyone in your community who can manage apps can see these settings.
 
-## 3. Add the bot to Telegram
+## 4. Add the bot to Telegram
 
-Add your bot to the Telegram group or channel.
+Add your Telegram bot to the group or channel.
 - **Channels and forum topics:** make the bot an **admin**.
-- **Groups:** a member is enough, but make it an admin if you want Telegram reactions to show in Root. Telegram only tells admin bots about reactions.
+- **Groups:** a member is enough, but make it an admin if you want Telegram reactions to show elsewhere. Telegram only tells admin bots about reactions.
 
-## 4. Link a channel
+## 5. Link your chats
 
-1. In the Root channel, type `!bridge link`. The bot replies with a command like `/link ABC123`. The code works for 10 minutes.
-2. Post that command in the Telegram group. In a forum, post it **inside the topic** you want to link.
+Linking works the same way everywhere: ask for a code in one chat, post it in the other.
 
-Done. Messages now sync both ways.
+1. In one chat, ask for a code: `!bridge link` in Root or Discord, `/link` in Telegram. The bot replies with a code that works once, for 10 minutes.
+2. In the other chat, post the code: `!bridge link ABC123` in Root or Discord, `/link ABC123` in Telegram.
+
+Done. Messages now sync between the two.
+
+**To have the same conversation in all three places**, link twice from the same chat. For example: in the Root channel type `!bridge link` and post the code in Telegram, then type `!bridge link` again and post the new code in Discord.
+
+- In a Telegram forum, post the command **inside the topic** you want to link.
+- In Discord, post it **inside a thread or forum post** to link just that thread.
+- A chat that is already linked somewhere else must be unlinked before it can join a different group of chats.
+
+Who can link: in Root, your bridge admins; in Telegram, chat admins; in Discord, the server owner and members with Administrator, Manage Server or Manage Channels.
 
 ## Commands
 
@@ -40,7 +70,8 @@ In Root (bridge admins, except `status` and `help`):
 
 | Command | What it does |
 |---|---|
-| `!bridge link` | Get a code to link this channel |
+| `!bridge link` | Get a code to post in the other chat |
+| `!bridge link CODE` | Link this channel using a code from the other chat |
 | `!bridge unlink` | Stop syncing this channel |
 | `!bridge status` | Show what this channel is linked to |
 | `!bridge diag` | Show connection and media diagnostics |
@@ -50,15 +81,28 @@ In Telegram (chat admins):
 
 | Command | What it does |
 |---|---|
-| `/link CODE` | Link this chat or topic using a code from Root |
+| `/link` | Get a code to post in the other chat |
+| `/link CODE` | Link this chat or topic using a code from the other chat |
 | `/unlink` | Stop syncing this chat or topic |
 | `/bridge` | Show what this chat or topic is linked to |
 
+In Discord (server owner, or members with Administrator, Manage Server or Manage Channels; `status` and `help` are open to everyone):
+
+| Command | What it does |
+|---|---|
+| `!bridge link` | Get a code to post in the other chat |
+| `!bridge link CODE` | Link this channel or thread using a code from the other chat |
+| `!bridge unlink` | Stop syncing this channel or thread |
+| `!bridge status` | Show what this channel or thread is linked to |
+| `!bridge help` | List the commands |
+
+Unlinking removes only the chat you run it in. The others keep syncing with each other.
+
 ## Optional: media links from Telegram
 
-Photos and files posted **in Root** reach Telegram with no extra setup.
+Photos and files posted **in Root** reach Telegram and Discord with no extra setup. Files posted **in Telegram** reach Discord, and files posted **in Discord** reach Telegram, with no extra setup either.
 
-Photos and files posted **in Telegram** need a small helper, because Root doesn't let bots upload files. The bot posts them in Root as links instead. The links point to a tiny **Cloudflare Worker** you run on your own free Cloudflare account, which fetches each file from Telegram when someone opens it. It stores nothing. Without it, Telegram files show in Root as placeholders like `[photo]`.
+Photos and files posted **in Telegram** need a small helper to show **in Root**, because Root doesn't let bots upload files. The bot posts them in Root as links instead. The links point to a tiny **Cloudflare Worker** you run on your own free Cloudflare account, which fetches each file from Telegram when someone opens it. It stores nothing. Without it, Telegram files show in Root as placeholders like `[photo]`.
 
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up). Cloudflare's free plan allows 100,000 requests a day, which is plenty for most communities.
 
@@ -106,10 +150,16 @@ If you change your Telegram bot token, update the Worker's `TELEGRAM_BOT_TOKEN` 
 
 ## Good to know
 
-- Deleting a message in Root deletes it in Telegram. Telegram doesn't tell bots about deletions, so deleting in Telegram doesn't remove the Root copy.
+- Deleting a message in Root or Discord deletes its copies elsewhere. Telegram doesn't tell bots about deletions, so deleting in Telegram doesn't remove the copies.
 - Telegram lets bots fetch files up to 20 MB. Bigger files stay placeholders.
 - Replies, edits and reactions are matched for 30 days. Older messages aren't linked anymore.
 - Telegram's animated stickers can't be shown outside Telegram.
+- A file posted in Discord shows in Root as Discord's own link. Discord expires these links after about a day; the file stays in Discord.
+- Discord messages hold 2,000 characters. A longer message from Root or Telegram arrives as several Discord messages.
+- A relayed message never pings `@everyone`, a role or a member in Discord.
+- If replies arrive in Discord without their reply link, the Discord bot is missing **Read Message History** in that channel.
+- Messages from other bots and webhooks in a linked Discord channel are relayed. Don't run a second bridge bot in the same channels: the two can relay each other's messages in a loop.
+- If the Discord bot doesn't connect, look in the community's app log in Root. The usual causes are Message Content Intent left off, or a wrong token.
 
 ## Privacy
 
