@@ -1,10 +1,12 @@
-# BridgerBot: setup guide
+# eBazarr App: bridging guide
 
-**BridgerBot** connects Root channels with Telegram groups, channels and forum topics, and with Discord channels and threads. Messages, replies, edits, reactions, photos and files sync between every chat you link. One conversation can live in Root, Telegram and Discord at the same time, or in any two of them.
+**eBazarr App** helps you run a Root community: moderation, tickets, games, and a bridge to other platforms. This guide is about the bridge. It connects Root channels with Telegram groups, channels and forum topics, and with Discord channels and threads. Messages, replies, edits, reactions, photos and files sync between every chat you link. One conversation can live in Root, Telegram and Discord at the same time, or in any two of them.
 
-This guide is for community admins. Setup takes about 10 minutes per platform. Telegram and Discord are each optional: set up the one you use, or both. Photos and files from Telegram need one optional extra step to show in Root ([Media links](#optional-media-links-from-telegram)).
+**The app has these steps too.** Open its channel in Root and choose **Linked chats**. That page also shows whether everything is connected, and what to fix if it isn't. eBazarr App replaces BridgerBot.
 
-Discord support is new in version 0.4.0. If something doesn't work as described here, see [Help](#help).
+This guide is for community admins. Telegram and Discord are each optional: set up the one you use, or both. Photos and files from Telegram need one optional extra step to show in Root ([Media links](#optional-media-links-from-telegram)).
+
+If something doesn't work as described here, see [Help](#help).
 
 ## 1. Create a Telegram bot for your community
 
@@ -26,18 +28,18 @@ Each community needs **its own** Discord bot.
 2. Open **Bot**. Under **Privileged Gateway Intents**, turn on **Message Content Intent** and save. Without it Discord refuses the bot's connection.
 3. Still under **Bot**, choose **Reset Token** and copy the **token**. Keep it private: anyone with it can control the bot.
 4. Open **Installation** (or **OAuth2 → URL Generator**), tick the `bot` scope and these permissions: **View Channels**, **Send Messages**, **Send Messages in Threads**, **Embed Links**, **Attach Files**, **Add Reactions**, **Read Message History**.
-5. Open the link Discord gives you and add the bot to your server.
+5. Open the link Discord gives you and add the bot to your server. Or do step 3 of this guide first: the app's **Linked chats** page then has a link with the right permissions (**Set up Discord**, step 4), so you can skip step 4 here.
 
 The bot must be able to see each channel you link. For a private channel or private thread, add the bot (or a role it has) to it.
 
-## 3. Install the bot in Root
+## 3. Install the app in Root
 
-1. Install **BridgerBot** from the Root App Store.
-2. Open the bot's settings in your community:
+1. Install **eBazarr App** from the Root App Store.
+2. Open the app's settings in your community:
    - **Bridge admins:** the roles or members allowed to link and unlink channels.
    - **Telegram bot token:** paste the token from step 1, if you use Telegram.
    - **Discord bot token:** paste the token from step 2, if you use Discord.
-3. In the bot's **Channel assignment**, tick each Root channel you want to bridge. The bot can't see a channel it isn't assigned to.
+3. In the app's **Channel assignment**, tick each Root channel you want to bridge. The bot can't see a channel it isn't assigned to.
 
 Anyone in your community who can manage apps can see these settings.
 
@@ -49,7 +51,9 @@ Add your Telegram bot to the group or channel.
 
 ## 5. Link your chats
 
-Linking works the same way everywhere: ask for a code in one chat, post it in the other.
+**In the app:** on the **Linked chats** page, choose **Link a channel** and your Root channel. Then choose a Discord channel from the list, or open Telegram and choose the group there. The list has the Discord channels that everyone on your server can read. For a private channel, a thread, a Telegram channel or a topic, choose **A command** and post it there.
+
+**With commands:** ask for a code in one chat, post it in the other.
 
 1. In one chat, ask for a code: `!bridge link` in Root or Discord, `/link` in Telegram. The bot replies with a ready-made command for each other platform you use, each with its own code.
 2. In the other chat, post the command given for its platform, such as `!bridge link ABC123` in Root or Discord, or `/link@your_bot ABC123` in Telegram.
@@ -98,7 +102,7 @@ In Discord (server owner, or members with Administrator, Manage Server or Manage
 | `!bridge status` | Show what this channel or thread is linked to |
 | `!bridge help` | List the commands |
 
-Unlinking removes only the chat you run it in. The others keep syncing with each other.
+These commands unlink only the chat you run them in. The others keep syncing with each other. In the app, you can unlink one chat or all of them.
 
 ## Optional: media links from Telegram
 
@@ -108,7 +112,7 @@ Photos and files posted **in Telegram** need a small helper to show **in Root**,
 
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up). Cloudflare's free plan allows 100,000 requests a day, which is plenty for most communities.
 
-First, make a **link secret**: any random string of at least 32 characters. A password manager's generator works well.
+First, make a **link secret**: any random string of at least 32 characters. The app's **Linked chats** page has a new one to copy, under **Show files from Telegram in Root**. A password manager's generator works well too.
 
 ### Option A: Deploy button (needs a GitHub or GitLab account)
 
@@ -119,7 +123,7 @@ The button deploys from a Git repository **in your own account**. It creates tha
 1. Click the button and sign in to Cloudflare.
 2. Connect your GitHub (or GitLab) account when asked, and pick a name for the new repository. Private is fine.
 3. When asked, enter:
-   - `TELEGRAM_BOT_TOKEN`: the **same** token you entered in the bot's settings.
+   - `TELEGRAM_BOT_TOKEN`: the **same** token you entered in the app's settings.
    - `LINK_SECRET`: your link secret.
 4. Deploy. Cloudflare shows the Worker's address, like `https://root-bridge-media.<your-name>.workers.dev`.
 
@@ -136,17 +140,17 @@ Then add the two secrets under the Worker's **Settings → Variables and Secrets
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Workers & Pages → Create → Start with Hello World**, name it (for example `root-bridge-media`) and **Deploy**.
 2. Choose **Edit code**, replace everything with the contents of [`media-worker/worker.mjs`](media-worker/worker.mjs), then **Deploy**.
 3. Go to the Worker's **Settings → Variables and Secrets** and add two variables of type **Secret**:
-   - `TELEGRAM_BOT_TOKEN`: the **same** token you entered in the bot's settings.
+   - `TELEGRAM_BOT_TOKEN`: the **same** token you entered in the app's settings.
    - `LINK_SECRET`: your link secret.
 4. Copy the Worker's address from its overview page, like `https://root-bridge-media.<your-name>.workers.dev`.
 
 ### Then, in Root
 
-In the bot's settings, under **Media links**:
+In the app's settings, under **Media links**:
 - **Media link host URL:** the Worker's address.
 - **Media link secret:** your link secret.
 
-Check it with `!bridge diag`. It should say Telegram→Root file links are on.
+On the app's **Linked chats** page, **Files from Telegram** should now say **Working**. If not, the page says what to fix. If a link in Root says "File not found on Telegram", the Worker has the token of another bot.
 
 If you change your Telegram bot token, update the Worker's `TELEGRAM_BOT_TOKEN` too.
 
@@ -165,7 +169,7 @@ If you change your Telegram bot token, update the Worker's `TELEGRAM_BOT_TOKEN` 
 
 ## Privacy
 
-See the [privacy policy](https://github.com/allout1986/root-telegram-bridge-privacy).
+See the [privacy policy](https://ebazarrapp.greybuys.com/privacy).
 
 ## Help
 
